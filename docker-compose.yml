@@ -1,0 +1,31 @@
+
+
+services:
+  # Local PostgreSQL (mirrors Neon in production)
+  postgres:
+    image: postgres:15-alpine
+    container_name: cpms_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cpms_user
+      POSTGRES_PASSWORD: cpms_password
+      POSTGRES_DB: cpms_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Local Redis (mirrors Upstash in production)
+  redis:
+    image: redis:7-alpine
+    container_name: cpms_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass cpms_redis_password
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
